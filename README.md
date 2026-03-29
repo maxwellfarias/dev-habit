@@ -22,6 +22,9 @@
     <a href="#-features">Features</a>
   </li>
   <li>
+    <a href="#-learning-documentation">Learning Documentation</a>
+  </li>
+  <li>
     <a href="#-getting-started">Getting Started</a>
     <ul>
       <li><a href="#-prerequisites">Prerequisites</a></li>
@@ -49,6 +52,12 @@
 DevHabit API is a versioned RESTful web service built with .NET 9 that helps users track personal habits and routines. It provides secure JWT-based authentication, background job processing, GitHub integration, and structured observability through OpenTelemetry. The system use PostgreSQL, Docker, and best practices in validation, testing, and deployment. It supports local development, CI/CD pipelines, and containerized production environments.
 
 This project was built following [Milan Jovanović](https://github.com/m-jovanovic)'s course [Pragmatic REST APIs](https://www.milanjovanovic.tech/pragmatic-rest-apis), using the latest ASP.NET Core features and best practices.
+
+## 📚 Learning Documentation
+
+If you are learning C# and .NET and want a gradual, code-first explanation of this project, start here:
+
+- [DevHabit .NET Learning Path (Beginner-First)](./docs/course-guide/README.md)
 
 ## 🔧 Technologies
 
