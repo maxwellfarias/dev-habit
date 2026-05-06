@@ -23,10 +23,12 @@ namespace DevHabit.Api.Controllers;
 [ApiController]
 [Route("api/habits")]
 [Authorize(Roles = Roles.Member)]
-[RequireUserId]
+[RequireUserId] //It is responsible to get the user id from the token and set it in the HttpContext.Items
 [ApiVersion(1.0)]
 [Produces(MediaTypeNames.Application.Json, CustomMediaTypeNames.Application.HateoasJson)]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+//It is responsible to return 401 if the user is not authenticated. It is not necessary to 
+//add this attribute to every method. This information is in the Swagger documentation.
 public sealed class HabitsController(
     ApplicationDbContext dbContext,
     LinkService linkService) : ControllerBase
@@ -62,6 +64,9 @@ public sealed class HabitsController(
             .Where(x => type == null || x.Type == type)
             .Where(x => status == null || x.Status == status)
             .SortByQueryString(sort, HabitMappings.SortMapping.Mappings)
+            //SortByQueryString is responsible to sort the habits by the query string
+            //The first parameter is the query string parameter name
+            //The second parameter is the mapping of the query string parameter to the property name
             .Select(HabitQueries.ProjectToDto())
             .ToShapedPaginationResultAsync(page, pageSize, fields, cancellationToken)
             .WithHateoasAsync(new()

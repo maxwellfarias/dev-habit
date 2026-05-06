@@ -25,7 +25,7 @@ public class UserContext(
         string cacheKey = $"{CacheKeyPrefix}{identityId}";
 
         string? userId = await memoryCache.GetOrCreateAsync(cacheKey, async entry =>
-        {
+        { 
             entry.SetSlidingExpiration(CacheDuration);
 
             string? userId = await appDbContext.Users
