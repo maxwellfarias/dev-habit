@@ -57,7 +57,7 @@ This project was built following [Milan Jovanović](https://github.com/m-jovanov
 
 If you are learning C# and .NET and want a gradual, code-first explanation of this project, start here:
 
-- [DevHabit .NET Learning Path (Beginner-First)](./docs/course-guide/README.md)
+- [DevHabit Course Guide (Video-Free, Beginner-First)](./docs/course-guide/README.md)
 
 ## 🔧 Technologies
 

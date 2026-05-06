@@ -2,27 +2,41 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Containers: .NET Launch",
-      "type": "docker",
+      "name": ".NET Launch (HTTP)",
+      "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "docker-run: debug",
-      "postDebugTask": "docker-remove-image",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/DevHabit.Api/bin/Debug/net9.0/DevHabit.Api.dll",
+      "cwd": "${workspaceFolder}/src/DevHabit.Api",
+      "stopAtEntry": false,
+      "console": "internalConsole",
       "serverReadyAction": {
-        "action": "startDebugging",
-        "name": "No Launch Browser",
-        "killOnServerStop": true
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
       },
-      "netCore": {
-        "appProject": "${workspaceFolder}/src/DevHabit.Api/DevHabit.Api.csproj"
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5000"
       }
     },
     {
-      "name": "Containers .NET Attach (Preview)",
-      "type": "docker",
-      "request": "attach",
-      "platform": "netCore",
-      "sourceFileMap": {
-        "/src": "${workspaceFolder}"
+      "name": ".NET Launch (HTTPS)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/DevHabit.Api/bin/Debug/net9.0/DevHabit.Api.dll",
+      "cwd": "${workspaceFolder}/src/DevHabit.Api",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "https://localhost:5001;http://localhost:5000",
+        "ASPNETCORE_Kestrel__Certificates__Default__Path": "${workspaceFolder}/src/DevHabit.Api/aspnetapp.pfx",
+        "ASPNETCORE_Kestrel__Certificates__Default__Password": "Test1234!"
       }
     }
   ]
