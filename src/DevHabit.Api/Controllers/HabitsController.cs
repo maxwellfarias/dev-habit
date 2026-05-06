@@ -67,7 +67,11 @@ public sealed class HabitsController(
             //SortByQueryString is responsible to sort the habits by the query string
             //The first parameter is the query string parameter name
             //The second parameter is the mapping of the query string parameter to the property name
+
             .Select(HabitQueries.ProjectToDto())
+            //Select is responsible to shape the data, it receives the fields parameter and 
+            //returns a shaped result. HabitQueries.ProjectToDto() returns an expression tree
+            //that will be used to shape the data. 
             .ToShapedPaginationResultAsync(page, pageSize, fields, cancellationToken)
             .WithHateoasAsync(new()
             {
